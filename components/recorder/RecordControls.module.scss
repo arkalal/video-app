@@ -1,0 +1,27 @@
+@use "../../styles/variables" as *;
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-6;
+  background: $bg-secondary;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-xl;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.recordBtn {
+  background: $error;
+  color: $text-primary;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+}

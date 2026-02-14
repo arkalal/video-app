@@ -1,0 +1,71 @@
+@use "../../styles/variables" as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+}
+
+.selectWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.selectWrapper--error {
+  .select {
+    border-color: $error;
+  }
+}
+
+.select {
+  width: 100%;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  color: $text-primary;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  border-radius: $radius-md;
+  padding: $space-3 $space-8 $space-3 $space-4;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+
+  &:focus {
+    border-color: $border-strong;
+    box-shadow: 0 0 0 2px $accent-glow;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  option {
+    background: $bg-elevated;
+    color: $text-primary;
+  }
+}
+
+.arrow {
+  position: absolute;
+  right: $space-3;
+  display: flex;
+  align-items: center;
+  color: $text-tertiary;
+  pointer-events: none;
+}
+
+.error {
+  font-size: $font-size-xs;
+  color: $error;
+}

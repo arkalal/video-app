@@ -1,0 +1,46 @@
+@use "../../styles/variables" as *;
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  border-radius: $radius-full;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+  transition: all 200ms ease;
+}
+
+.timer--active {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: $error;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $error;
+  animation: recordingPulse 1.5s ease-in-out infinite;
+}
+
+.time {
+  min-width: 48px;
+  text-align: center;
+}
+
+@keyframes recordingPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+}

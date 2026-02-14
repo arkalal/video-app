@@ -1,0 +1,84 @@
+@use "../../styles/variables" as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.wrapper--full {
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputWrapper--error {
+  .input {
+    border-color: $error;
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15);
+    }
+  }
+}
+
+.input {
+  width: 100%;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  color: $text-primary;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  border-radius: $radius-md;
+  padding: $space-3 $space-4;
+  outline: none;
+  transition: all 150ms ease;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    border-color: $border-strong;
+    box-shadow: 0 0 0 2px $accent-glow;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.input--with-icon {
+  padding-left: 40px;
+}
+
+.icon {
+  position: absolute;
+  left: $space-3;
+  display: flex;
+  align-items: center;
+  color: $text-tertiary;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.error {
+  font-size: $font-size-xs;
+  color: $error;
+}
+
+.hint {
+  font-size: $font-size-xs;
+  color: $text-tertiary;
+}

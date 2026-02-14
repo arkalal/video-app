@@ -1,0 +1,260 @@
+@use "variables" as *;
+
+// ============================================
+// GLASS CARD
+// ============================================
+
+@mixin glass-card {
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all $transition-base;
+
+  &:hover {
+    background: $glass-bg-hover;
+    border-color: $glass-border-hover;
+  }
+}
+
+@mixin glass-card-static {
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+// ============================================
+// BUTTON STYLES
+// ============================================
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+  user-select: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background: $text-primary;
+  color: $bg-primary;
+  border-radius: $radius-md;
+  padding: $space-3 $space-5;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+    box-shadow: $shadow-glow-strong;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-base;
+  background: transparent;
+  color: $text-primary;
+  border: 1px solid $border-default;
+  border-radius: $radius-md;
+  padding: $space-3 $space-5;
+
+  &:hover:not(:disabled) {
+    background: $glass-bg-hover;
+    border-color: $glass-border-hover;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+@mixin btn-ghost {
+  @include btn-base;
+  background: transparent;
+  color: $text-secondary;
+  border-radius: $radius-md;
+  padding: $space-2 $space-3;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+    background: $glass-bg-hover;
+  }
+}
+
+// ============================================
+// TEXT STYLES
+// ============================================
+
+@mixin heading-xl {
+  font-family: $font-sans;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $text-primary;
+  letter-spacing: -0.02em;
+}
+
+@mixin heading-lg {
+  font-family: $font-sans;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $text-primary;
+  letter-spacing: -0.01em;
+}
+
+@mixin heading-md {
+  font-family: $font-sans;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $text-primary;
+}
+
+@mixin heading-sm {
+  font-family: $font-sans;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+  color: $text-primary;
+}
+
+@mixin body-text {
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $text-secondary;
+}
+
+@mixin caption-text {
+  font-family: $font-sans;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $text-tertiary;
+}
+
+// ============================================
+// INPUT STYLES
+// ============================================
+
+@mixin input-base {
+  width: 100%;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  color: $text-primary;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  border-radius: $radius-md;
+  padding: $space-3 $space-4;
+  outline: none;
+  transition: all $transition-fast;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    border-color: $border-strong;
+    box-shadow: 0 0 0 2px $accent-glow;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================
+// LAYOUT HELPERS
+// ============================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $max-content-width;
+  margin: 0 auto;
+  padding: 0 $space-6;
+}
+
+// ============================================
+// SCROLLBAR
+// ============================================
+
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-default;
+    border-radius: $radius-full;
+
+    &:hover {
+      background: $border-strong;
+    }
+  }
+}
+
+// ============================================
+// STATUS BADGE
+// ============================================
+
+@mixin status-badge($color) {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  background: rgba($color, 0.1);
+  color: $color;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $color;
+  }
+}

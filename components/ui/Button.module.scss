@@ -1,0 +1,114 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.btn {
+  @include btn-base;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary {
+  background: $text-primary;
+  color: $bg-primary;
+  border-radius: $radius-md;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+    box-shadow: $shadow-glow-strong;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+.btn--secondary {
+  background: transparent;
+  color: $text-primary;
+  border: 1px solid $border-default;
+  border-radius: $radius-md;
+
+  &:hover:not(:disabled) {
+    background: $glass-bg-hover;
+    border-color: $glass-border-hover;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: $text-secondary;
+  border-radius: $radius-md;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+    background: $glass-bg-hover;
+  }
+}
+
+.btn--danger {
+  background: $error;
+  color: $text-primary;
+  border-radius: $radius-md;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+// Sizes
+.btn--sm {
+  padding: $space-2 $space-3;
+  font-size: $font-size-xs;
+}
+
+.btn--md {
+  padding: $space-3 $space-5;
+  font-size: $font-size-sm;
+}
+
+.btn--lg {
+  padding: $space-4 $space-6;
+  font-size: $font-size-base;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--loading {
+  pointer-events: none;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.1em;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

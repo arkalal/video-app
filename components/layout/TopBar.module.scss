@@ -1,0 +1,35 @@
+@use "../../styles/variables" as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-6 $space-8;
+  border-bottom: 1px solid $border-subtle;
+  background: $bg-primary;
+  min-height: $topbar-height;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $text-tertiary;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}

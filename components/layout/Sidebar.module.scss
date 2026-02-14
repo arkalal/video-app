@@ -1,0 +1,150 @@
+@use "../../styles/variables" as *;
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: $sidebar-width;
+  background: $bg-secondary;
+  border-right: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  z-index: $z-sticky;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-default;
+    border-radius: $radius-full;
+  }
+}
+
+.logo {
+  padding: $space-6;
+  border-bottom: 1px solid $border-subtle;
+
+  a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+}
+
+.logoText {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  flex: 1;
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  font-size: $font-size-sm;
+  color: $text-tertiary;
+  border-radius: $radius-md;
+  transition: all 150ms ease;
+  text-decoration: none;
+  margin-bottom: $space-2;
+
+  &:hover {
+    color: $text-primary;
+    background: $glass-bg-hover;
+  }
+
+  svg {
+    font-size: 18px;
+  }
+}
+
+.projectName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  padding: $space-2 $space-3;
+  margin-bottom: $space-3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+  border-radius: $radius-md;
+  transition: all 150ms ease;
+  text-decoration: none;
+  overflow: hidden;
+
+  &:hover {
+    color: $text-primary;
+    background: $glass-bg-hover;
+  }
+
+  svg {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+.navItem--active {
+  color: $text-primary;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-tertiary;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+
+  .navItem--active & {
+    color: $bg-primary;
+    background: $text-primary;
+    border-color: $text-primary;
+  }
+}
+
+.activeIndicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: $text-primary;
+  border-radius: 0 $radius-full $radius-full 0;
+}

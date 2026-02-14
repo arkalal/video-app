@@ -1,0 +1,48 @@
+@use "../../styles/variables" as *;
+
+.card {
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card--hoverable {
+  &:hover {
+    background: $glass-bg-hover;
+    border-color: $glass-border-hover;
+    box-shadow: $shadow-glow;
+  }
+}
+
+.card--clickable {
+  cursor: pointer;
+
+  &:hover {
+    background: $glass-bg-hover;
+    border-color: $glass-border-hover;
+    box-shadow: $shadow-glow;
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.card--pad-none {
+  padding: 0;
+}
+
+.card--pad-sm {
+  padding: $space-4;
+}
+
+.card--pad-md {
+  padding: $space-6;
+}
+
+.card--pad-lg {
+  padding: $space-8;
+}

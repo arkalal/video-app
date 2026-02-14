@@ -1,0 +1,13 @@
+@use "../../styles/variables" as *;
+
+.wrapper {
+  width: 100%;
+}
+
+.playerContainer {
+  width: 100%;
+  background: $bg-secondary;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-xl;
+  overflow: hidden;
+}

@@ -9,9 +9,22 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@openrouter/ai-sdk-provider": "^2.2.3",
+    "@remotion/cli": "^4.0.422",
+    "@remotion/player": "^4.0.422",
+    "@remotion/renderer": "^4.0.422",
+    "ai": "^6.0.86",
+    "bullmq": "^5.69.2",
+    "framer-motion": "^12.34.0",
+    "gsap": "^3.14.2",
+    "mongoose": "^9.2.1",
     "next": "16.1.6",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "react-icons": "^5.5.0",
+    "remotion": "^4.0.422",
+    "sass": "^1.97.3",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
     "babel-plugin-react-compiler": "1.0.0",

@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+#rules
+# .windsurf/rules
+
+# uploads (user recordings)
+public/uploads/*
+!public/uploads/.gitkeep

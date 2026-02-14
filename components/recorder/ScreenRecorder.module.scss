@@ -1,0 +1,172 @@
+@use "../../styles/variables" as *;
+
+.recorder {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  padding: $space-8;
+  height: 100%;
+}
+
+.previewArea {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-secondary;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-xl;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+// Placeholder
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  text-align: center;
+  padding: $space-12;
+
+  h3 {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $text-tertiary;
+    max-width: 360px;
+    line-height: $line-height-relaxed;
+  }
+}
+
+.placeholderIcon {
+  font-size: 56px;
+  color: $text-muted;
+}
+
+// Recording indicator
+.recordingIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  text-align: center;
+  padding: $space-12;
+
+  span {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+  }
+}
+
+.recordingDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: $error;
+  animation: recordPulse 1.5s ease-in-out infinite;
+}
+
+.recordingHint {
+  font-size: $font-size-sm;
+  color: $text-tertiary;
+  max-width: 380px;
+  line-height: $line-height-relaxed;
+}
+
+@keyframes recordPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+    opacity: 0.7;
+  }
+}
+
+// Preview
+.preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewVideo {
+  width: 100%;
+  flex: 1;
+  object-fit: contain;
+  background: #000;
+  border-radius: $radius-xl $radius-xl 0 0;
+}
+
+.previewInfo {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  padding: $space-3 $space-6;
+  background: $bg-elevated;
+  border-top: 1px solid $border-subtle;
+  border-radius: 0 0 $radius-xl $radius-xl;
+
+  span {
+    font-size: $font-size-xs;
+    color: $text-tertiary;
+    font-family: $font-mono;
+  }
+}
+
+// Actions
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-4;
+}
+
+.rerecordBtn {
+  padding: $space-3 $space-6;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+  background: transparent;
+  border: 1px solid $border-default;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all 150ms ease;
+
+  &:hover {
+    color: $text-primary;
+    border-color: $glass-border-hover;
+    background: $glass-bg-hover;
+  }
+}
+
+.continueBtn {
+  padding: $space-3 $space-6;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $bg-primary;
+  background: $text-primary;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all 150ms ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+    box-shadow: $shadow-glow-strong;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

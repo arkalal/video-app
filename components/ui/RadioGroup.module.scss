@@ -1,0 +1,75 @@
+@use "../../styles/variables" as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+}
+
+.options {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-4 $space-5;
+  background: $bg-elevated;
+  border: 1px solid $border-default;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all 200ms ease;
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+
+  &:hover {
+    border-color: $glass-border-hover;
+    background: $glass-bg-hover;
+  }
+}
+
+.option--active {
+  border-color: $text-primary;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 1px $text-primary;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.optionIcon {
+  font-size: 20px;
+  color: $text-secondary;
+
+  .option--active & {
+    color: $text-primary;
+  }
+}
+
+.optionLabel {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+.optionDesc {
+  font-size: $font-size-xs;
+  color: $text-tertiary;
+  line-height: 1.4;
+}
