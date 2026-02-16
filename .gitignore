@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 #rules
-# .windsurf/rules
+.windsurf/rules
 
 # uploads (user recordings)
 public/uploads/*

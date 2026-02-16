@@ -34,11 +34,10 @@ export default function EditPage() {
       }
     } catch (err) {
       console.error("Failed to load project:", err);
-      toast.error("Failed to load project");
     } finally {
       setLoading(false);
     }
-  }, [params.id, toast]);
+  }, [params.id]);
 
   useEffect(() => {
     loadProject();
@@ -47,9 +46,7 @@ export default function EditPage() {
   useEffect(() => {
     async function loadEvents() {
       try {
-        const res = await fetch(
-          `/uploads/${params.id}/events.json`
-        );
+        const res = await fetch(`/uploads/${params.id}/events.json`);
         if (res.ok) {
           const data = await res.json();
           setEvents(data.events || []);

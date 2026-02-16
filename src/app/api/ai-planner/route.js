@@ -71,7 +71,7 @@ export async function POST(request) {
     if (!projectId) {
       return NextResponse.json(
         { success: false, error: "projectId is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -80,7 +80,7 @@ export async function POST(request) {
       events,
       explanation,
       resolution,
-      stylePreset
+      stylePreset,
     );
 
     const contentParts = [];
@@ -102,7 +102,7 @@ export async function POST(request) {
     });
 
     const { text } = await generateText({
-      model: openrouter("google/gemini-2.5-flash-preview"),
+      model: openrouter("google/gemini-2.5-flash"),
       system: SYSTEM_PROMPT,
       messages: [
         {
@@ -130,7 +130,7 @@ export async function POST(request) {
           error: "AI returned invalid JSON",
           rawResponse: text,
         },
-        { status: 422 }
+        { status: 422 },
       );
     }
 
@@ -144,7 +144,7 @@ export async function POST(request) {
             error: "Blueprint validation failed",
             validationErrors: validation.errors,
           },
-          { status: 422 }
+          { status: 422 },
         );
       }
     }
@@ -159,13 +159,20 @@ export async function POST(request) {
     console.error("POST /api/ai-planner error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to generate motion blueprint" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
-function buildUserMessage(frames, events, explanation, resolution, stylePreset) {
-  let message = "Analyze this screen recording and create a Motion Blueprint.\n\n";
+function buildUserMessage(
+  frames,
+  events,
+  explanation,
+  resolution,
+  stylePreset,
+) {
+  let message =
+    "Analyze this screen recording and create a Motion Blueprint.\n\n";
 
   if (resolution) {
     message += `Screen Resolution: ${resolution.width}x${resolution.height}\n`;
@@ -189,17 +196,25 @@ function buildUserMessage(frames, events, explanation, resolution, stylePreset) 
   if (events && events.length > 0) {
     const clicks = events.filter((e) => e.type === "click");
     const scrolls = events.filter((e) => e.type === "scroll");
+    const keys = events.filter((e) => e.type === "key");
+    const duration = events[events.length - 1]?.t || 0;
+
     message += `\nEvent Summary:\n`;
     message += `- Total events: ${events.length}\n`;
     message += `- Clicks: ${clicks.length}\n`;
     message += `- Scrolls: ${scrolls.length}\n`;
-    message += `- Duration: ${events[events.length - 1]?.t || 0}ms\n`;
+    message += `- Key presses: ${keys.length}\n`;
+    message += `- Duration: ${duration}ms (${(duration / 1000).toFixed(1)}s)\n`;
 
     if (clicks.length > 0) {
       message += `\nClick Timeline:\n`;
       clicks.forEach((c, i) => {
-        message += `  ${i + 1}. Click at (${c.x}, ${c.y}) at ${c.t}ms\n`;
+        message += `  ${i + 1}. Click at (${c.x}, ${c.y}) at ${c.t}ms (${(c.t / 1000).toFixed(1)}s)\n`;
       });
+    }
+
+    if (scrolls.length > 0) {
+      message += `\nScroll Events: ${scrolls.length} total\n`;
     }
   }
 

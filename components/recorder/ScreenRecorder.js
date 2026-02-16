@@ -32,8 +32,13 @@ export default function ScreenRecorder({ projectId }) {
     eventsRef.current.push({ type, ...data, t });
   }, []);
 
+  const lastMoveRef = useRef(0);
+
   const handleMouseMove = useCallback(
     (e) => {
+      const now = Date.now();
+      if (now - lastMoveRef.current < 50) return;
+      lastMoveRef.current = now;
       recordEvent("move", { x: e.clientX, y: e.clientY });
     },
     [recordEvent],
@@ -132,15 +137,27 @@ export default function ScreenRecorder({ projectId }) {
       recorder.onstop = async () => {
         detachEventListeners();
 
-        if (chunksRef.current.length > 0) {
-          const lastIdx = chunkIndexRef.current;
-          const emptyBlob = new Blob([], { type: "video/webm" });
-          await uploadChunk(emptyBlob, lastIdx, true);
-        }
-
         const fullBlob = new Blob(chunksRef.current, { type: "video/webm" });
         const url = URL.createObjectURL(fullBlob);
         setPreviewUrl(url);
+
+        if (chunksRef.current.length > 0) {
+          const finalFormData = new FormData();
+          finalFormData.append("projectId", projectId);
+          finalFormData.append("chunk", fullBlob, "final.webm");
+          finalFormData.append("chunkIndex", "0");
+          finalFormData.append("isLastChunk", "true");
+          finalFormData.append("isFinalBlob", "true");
+
+          try {
+            await fetch("/api/recording/upload", {
+              method: "POST",
+              body: finalFormData,
+            });
+          } catch (err) {
+            console.error("Failed to upload final recording:", err);
+          }
+        }
       };
 
       stream.getVideoTracks()[0].onended = () => {

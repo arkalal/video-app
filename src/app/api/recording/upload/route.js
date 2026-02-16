@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { ensureUploadDir, getVideoPath } from "../../../../../utils/storage";
+import connectDB from "../../../../../utils/mongodb";
+import Project from "../../../../../models/Project";
 import fs from "fs";
 
 export async function POST(request) {
@@ -9,34 +11,33 @@ export async function POST(request) {
     const chunk = formData.get("chunk");
     const chunkIndex = formData.get("chunkIndex");
     const isLastChunk = formData.get("isLastChunk") === "true";
+    const isFinalBlob = formData.get("isFinalBlob") === "true";
 
     if (!projectId || !chunk) {
       return NextResponse.json(
         { success: false, error: "projectId and chunk are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const dir = ensureUploadDir(projectId);
-    const chunkPath = `${dir}/chunk_${chunkIndex}`;
     const buffer = Buffer.from(await chunk.arrayBuffer());
-    fs.writeFileSync(chunkPath, buffer);
 
-    if (isLastChunk) {
+    if (isFinalBlob && isLastChunk) {
       const videoPath = getVideoPath(projectId);
-      const totalChunks = parseInt(chunkIndex, 10) + 1;
-      const writeStream = fs.createWriteStream(videoPath);
+      fs.writeFileSync(videoPath, buffer);
 
-      for (let i = 0; i < totalChunks; i++) {
-        const cp = `${dir}/chunk_${i}`;
-        if (fs.existsSync(cp)) {
-          const data = fs.readFileSync(cp);
-          writeStream.write(data);
-          fs.unlinkSync(cp);
-        }
+      const oldChunks = fs
+        .readdirSync(dir)
+        .filter((f) => f.startsWith("chunk_"));
+      for (const c of oldChunks) {
+        fs.unlinkSync(`${dir}/${c}`);
       }
 
-      writeStream.end();
+      await connectDB();
+      await Project.findByIdAndUpdate(projectId, {
+        "recording.videoPath": `/uploads/${projectId}/recording.webm`,
+      });
 
       return NextResponse.json({
         success: true,
@@ -44,6 +45,9 @@ export async function POST(request) {
         videoPath: `/uploads/${projectId}/recording.webm`,
       });
     }
+
+    const chunkPath = `${dir}/chunk_${chunkIndex}`;
+    fs.writeFileSync(chunkPath, buffer);
 
     return NextResponse.json({
       success: true,
@@ -53,7 +57,7 @@ export async function POST(request) {
     console.error("POST /api/recording/upload error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to upload recording chunk" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
