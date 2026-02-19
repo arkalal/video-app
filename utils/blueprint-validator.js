@@ -11,12 +11,29 @@ const VALID_CAMERAS = [
   "pan-left",
   "pan-right",
   "pull-back",
+  "ken-burns",
+  "smooth-follow",
 ];
 const VALID_FOCUS = ["cursor-click", "region", "full-screen"];
-const VALID_TRANSITIONS = ["fade", "slide-left", "slide-up", "cut"];
-const VALID_PRESETS = ["clean-saas", "premium-blur", "minimal-launch"];
-const VALID_SHADOWS = ["none", "soft", "strong"];
-const VALID_CURSOR_STYLES = ["dot", "arrow", "ring"];
+const VALID_TRANSITIONS = [
+  "fade",
+  "slide-left",
+  "slide-up",
+  "slide-down",
+  "zoom",
+  "zoom-out",
+  "morph",
+  "parallax",
+  "cut",
+];
+const VALID_PRESETS = [
+  "clean-saas",
+  "premium-blur",
+  "minimal-launch",
+  "product-launch",
+];
+const VALID_SHADOWS = ["none", "soft", "strong", "glow"];
+const VALID_CURSOR_STYLES = ["dot", "arrow", "ring", "spotlight"];
 
 export function validateBlueprint(blueprint) {
   const errors = [];
@@ -37,22 +54,28 @@ export function validateBlueprint(blueprint) {
       }
       if (scene.action && !VALID_ACTIONS.includes(scene.action)) {
         errors.push(
-          `Scene ${index}: invalid action '${scene.action}'. Valid: ${VALID_ACTIONS.join(", ")}`
+          `Scene ${index}: invalid action '${scene.action}'. Valid: ${VALID_ACTIONS.join(", ")}`,
         );
       }
-      if (scene.camera && !VALID_CAMERAS.includes(scene.camera)) {
+      const cameraVal =
+        typeof scene.camera === "object" ? scene.camera?.type : scene.camera;
+      if (cameraVal && !VALID_CAMERAS.includes(cameraVal)) {
         errors.push(
-          `Scene ${index}: invalid camera '${scene.camera}'. Valid: ${VALID_CAMERAS.join(", ")}`
+          `Scene ${index}: invalid camera '${cameraVal}'. Valid: ${VALID_CAMERAS.join(", ")}`,
         );
       }
       if (scene.focus && !VALID_FOCUS.includes(scene.focus)) {
         errors.push(
-          `Scene ${index}: invalid focus '${scene.focus}'. Valid: ${VALID_FOCUS.join(", ")}`
+          `Scene ${index}: invalid focus '${scene.focus}'. Valid: ${VALID_FOCUS.join(", ")}`,
         );
       }
-      if (scene.transition && !VALID_TRANSITIONS.includes(scene.transition)) {
+      const transVal =
+        typeof scene.transition === "object"
+          ? scene.transition?.type
+          : scene.transition;
+      if (transVal && !VALID_TRANSITIONS.includes(transVal)) {
         errors.push(
-          `Scene ${index}: invalid transition '${scene.transition}'. Valid: ${VALID_TRANSITIONS.join(", ")}`
+          `Scene ${index}: invalid transition '${transVal}'. Valid: ${VALID_TRANSITIONS.join(", ")}`,
         );
       }
     });
@@ -81,19 +104,44 @@ export function sanitizeBlueprint(blueprint) {
   if (!blueprint || !blueprint.scenes) return null;
 
   const sanitized = {
-    scenes: blueprint.scenes.map((scene, index) => ({
-      id: scene.id || `scene_${index + 1}`,
-      from: Number(scene.from) || 0,
-      to: Number(scene.to) || 0,
-      action: VALID_ACTIONS.includes(scene.action) ? scene.action : "focus",
-      camera: VALID_CAMERAS.includes(scene.camera) ? scene.camera : "static",
-      focus: VALID_FOCUS.includes(scene.focus) ? scene.focus : "full-screen",
-      caption: typeof scene.caption === "string" ? scene.caption : "",
-      captionPosition: scene.captionPosition || "bottom-center",
-      transition: VALID_TRANSITIONS.includes(scene.transition)
-        ? scene.transition
-        : "fade",
-    })),
+    scenes: blueprint.scenes.map((scene, index) => {
+      const cameraVal =
+        typeof scene.camera === "object" ? scene.camera?.type : scene.camera;
+      const transVal =
+        typeof scene.transition === "object"
+          ? scene.transition?.type
+          : scene.transition;
+
+      return {
+        id: scene.id || `scene_${index + 1}`,
+        from: Number(scene.from) || 0,
+        to: Number(scene.to) || 0,
+        action: VALID_ACTIONS.includes(scene.action) ? scene.action : "focus",
+        camera:
+          typeof scene.camera === "object"
+            ? {
+                ...scene.camera,
+                type: VALID_CAMERAS.includes(cameraVal) ? cameraVal : "static",
+              }
+            : VALID_CAMERAS.includes(scene.camera)
+              ? scene.camera
+              : "static",
+        focus: VALID_FOCUS.includes(scene.focus) ? scene.focus : "full-screen",
+        caption: scene.caption || "",
+        captionPosition: scene.captionPosition || "bottom-center",
+        transition:
+          typeof scene.transition === "object"
+            ? {
+                ...scene.transition,
+                type: VALID_TRANSITIONS.includes(transVal) ? transVal : "fade",
+              }
+            : VALID_TRANSITIONS.includes(scene.transition)
+              ? scene.transition
+              : "fade",
+        ...(scene.cursor ? { cursor: scene.cursor } : {}),
+        ...(scene.perspective ? { perspective: scene.perspective } : {}),
+      };
+    }),
     globalStyle: {
       preset: blueprint.globalStyle?.preset || "clean-saas",
       blurBackground:
@@ -106,7 +154,7 @@ export function sanitizeBlueprint(blueprint) {
         : "soft",
       font: blueprint.globalStyle?.font || "Geist",
       cursorStyle: VALID_CURSOR_STYLES.includes(
-        blueprint.globalStyle?.cursorStyle
+        blueprint.globalStyle?.cursorStyle,
       )
         ? blueprint.globalStyle.cursorStyle
         : "dot",

@@ -1,0 +1,130 @@
+@use "../../styles/variables" as *;
+
+.panel {
+  width: 200px;
+  flex-shrink: 0;
+  background: $bg-tertiary;
+  border-right: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 $space-4;
+  border-bottom: 1px solid $border-subtle;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-2;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-default;
+    border-radius: $radius-full;
+  }
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+  margin-bottom: 1px;
+
+  &:hover {
+    background: $glass-bg-hover;
+  }
+
+  &.selected {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  &.hidden {
+    opacity: 0.4;
+  }
+}
+
+.layerInfo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.layerIcon {
+  font-size: 14px;
+  color: $text-tertiary;
+  flex-shrink: 0;
+
+  .selected & {
+    color: $text-primary;
+  }
+}
+
+.layerName {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  .selected & {
+    color: $text-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.layerActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity $transition-fast;
+
+  .layer:hover &,
+  .selected & {
+    opacity: 1;
+  }
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  color: $text-muted;
+  font-size: 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}

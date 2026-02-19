@@ -11,8 +11,12 @@
   "dependencies": {
     "@openrouter/ai-sdk-provider": "^2.2.3",
     "@remotion/cli": "^4.0.422",
+    "@remotion/media-utils": "^4.0.422",
+    "@remotion/motion-blur": "^4.0.422",
+    "@remotion/noise": "^4.0.422",
     "@remotion/player": "^4.0.422",
     "@remotion/renderer": "^4.0.422",
+    "@remotion/transitions": "^4.0.422",
     "ai": "^6.0.86",
     "bullmq": "^5.69.2",
     "framer-motion": "^12.34.0",

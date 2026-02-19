@@ -15,32 +15,8 @@ import Card from "../../../components/ui/Card";
 import Button from "../../../components/ui/Button";
 import Modal from "../../../components/ui/Modal";
 import Input from "../../../components/ui/Input";
-import RadioGroup from "../../../components/ui/RadioGroup";
 import { useToast } from "../../../components/ui/Toast";
 import styles from "./page.module.scss";
-
-const FORMAT_OPTIONS = [
-  { value: "16:9", label: "16:9", description: "Website demo" },
-  { value: "9:16", label: "9:16", description: "App demo" },
-];
-
-const STYLE_OPTIONS = [
-  {
-    value: "clean-saas",
-    label: "Clean SaaS",
-    description: "Minimal & professional",
-  },
-  {
-    value: "premium-blur",
-    label: "Premium Blur",
-    description: "Frosted glass effect",
-  },
-  {
-    value: "minimal-launch",
-    label: "Minimal Launch",
-    description: "Bold & simple",
-  },
-];
 
 const STATUS_COLORS = {
   created: "#3b82f6",
@@ -65,8 +41,6 @@ export default function DashboardPage() {
   const [creating, setCreating] = useState(false);
   const [newProject, setNewProject] = useState({
     name: "",
-    format: "16:9",
-    stylePreset: "clean-saas",
   });
 
   useEffect(() => {
@@ -105,7 +79,7 @@ export default function DashboardPage() {
       if (data.success) {
         toast.success("Project created!");
         setShowModal(false);
-        setNewProject({ name: "", format: "16:9", stylePreset: "clean-saas" });
+        setNewProject({ name: "" });
         router.push(`/project/${data.data._id}/record`);
       } else {
         toast.error(data.error || "Failed to create project");
@@ -149,9 +123,7 @@ export default function DashboardPage() {
   function getNextStep(status) {
     const steps = {
       created: "record",
-      recorded: "explain",
-      explained: "edit",
-      planned: "edit",
+      recorded: "edit",
       editing: "edit",
       rendered: "export",
       exported: "export",
@@ -246,10 +218,6 @@ export default function DashboardPage() {
                           {formatDate(project.createdAt)}
                         </span>
                       </div>
-
-                      <div className={styles.cardPreset}>
-                        {project.stylePreset?.replace("-", " ")}
-                      </div>
                     </Card>
                   </motion.div>
                 ))}
@@ -273,26 +241,6 @@ export default function DashboardPage() {
                 setNewProject((prev) => ({ ...prev, name: e.target.value }))
               }
               autoFocus
-            />
-
-            <RadioGroup
-              label="Format"
-              name="format"
-              options={FORMAT_OPTIONS}
-              value={newProject.format}
-              onChange={(val) =>
-                setNewProject((prev) => ({ ...prev, format: val }))
-              }
-            />
-
-            <RadioGroup
-              label="Style Preset"
-              name="stylePreset"
-              options={STYLE_OPTIONS}
-              value={newProject.stylePreset}
-              onChange={(val) =>
-                setNewProject((prev) => ({ ...prev, stylePreset: val }))
-              }
             />
 
             <div className={styles.modalActions}>

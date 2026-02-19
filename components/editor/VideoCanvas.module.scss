@@ -1,0 +1,19 @@
+@use "../../styles/variables" as *;
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+}
+
+.playerWrap {
+  width: 100%;
+  max-width: 960px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  background: #000;
+}

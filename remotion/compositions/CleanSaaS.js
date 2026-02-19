@@ -1,10 +1,11 @@
-import { AbsoluteFill, Video, staticFile } from "remotion";
-import ZoomCamera from "../components/ZoomCamera";
+import { AbsoluteFill, OffthreadVideo, useCurrentFrame } from "remotion";
+import KeyframedCamera from "../components/KeyframedCamera";
 import AnimatedCursor from "../components/AnimatedCursor";
 import CaptionOverlay from "../components/CaptionOverlay";
 import BackgroundBlur from "../components/BackgroundBlur";
 import ScreenFrame from "../components/ScreenFrame";
-import TransitionEffect from "../components/TransitionEffect";
+import CursorSpotlight from "../components/CursorSpotlight";
+import { normalizeScenes, getCurrentSceneAtFrame } from "../utils/sceneUtils";
 
 export default function CleanSaaS({
   blueprint,
@@ -12,11 +13,49 @@ export default function CleanSaaS({
   videoSrc,
   fps = 30,
 }) {
+  const frame = useCurrentFrame();
   const scenes = blueprint?.scenes || [];
   const globalStyle = blueprint?.globalStyle || {};
   const metadata = blueprint?.metadata || {};
   const width = metadata.width || 1920;
   const height = metadata.height || 1080;
+
+  const bgGradient =
+    globalStyle.background && globalStyle.background.colors
+      ? globalStyle.background
+      : null;
+  const frameConfig = globalStyle.frame || {};
+  const cursorConfig = globalStyle.cursor || {};
+  const padding = 40;
+  const innerW = width - padding * 2;
+  const innerH = height - padding * 2;
+
+  const normalized = normalizeScenes(scenes, fps);
+  const currentScene = getCurrentSceneAtFrame(normalized, frame);
+
+  const cursorStyle =
+    currentScene?.cursor?.style ||
+    cursorConfig.style ||
+    globalStyle.cursorStyle ||
+    "dot";
+  const cursorColor =
+    currentScene?.cursor?.color ||
+    cursorConfig.color ||
+    globalStyle.cursorColor ||
+    "#ffffff";
+  const cursorSize = cursorConfig.size || 12;
+  const showRipple =
+    currentScene?.cursor?.showRipple !== undefined
+      ? currentScene.cursor.showRipple
+      : true;
+  const showTrail = currentScene?.cursor?.showTrail || false;
+  const showSpotlight = cursorStyle === "spotlight";
+  const spotlightRadius = currentScene?.cursor?.spotlightRadius || 150;
+  const spotlightDim = currentScene?.cursor?.spotlightDim || 0.6;
+
+  const zoomKeyframes = blueprint?.zoomKeyframes || [];
+  const autoZoomClicks = blueprint?.autoZoomClicks ?? false;
+  const autoZoomLevel = blueprint?.autoZoomLevel ?? 1.6;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -25,47 +64,69 @@ export default function CleanSaaS({
         color="#000000"
         width={width}
         height={height}
+        gradient={bgGradient}
+        noise={globalStyle.background?.noise || false}
+        noiseOpacity={globalStyle.background?.noiseOpacity || 0.04}
       >
-        <TransitionEffect scenes={scenes} fps={fps}>
-          <ScreenFrame
-            cornerRadius={globalStyle.cornerRadius || 24}
-            shadow={globalStyle.shadow || "soft"}
-            width={width}
-            height={height}
-            padding={40}
+        <ScreenFrame
+          cornerRadius={
+            frameConfig.cornerRadius || globalStyle.cornerRadius || 24
+          }
+          shadow={frameConfig.shadow || globalStyle.shadow || "soft"}
+          border={frameConfig.border || "none"}
+          width={width}
+          height={height}
+          padding={padding}
+        >
+          <KeyframedCamera
+            scenes={normalized}
+            events={events}
+            fps={fps}
+            width={innerW}
+            height={innerH}
+            zoomKeyframes={zoomKeyframes}
+            autoZoomClicks={autoZoomClicks}
+            autoZoomLevel={autoZoomLevel}
           >
-            <ZoomCamera
-              scenes={scenes}
-              events={events}
-              fps={fps}
-              width={width - 80}
-              height={height - 80}
-            >
-              {videoSrc && (
-                <Video
-                  src={videoSrc}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                  }}
-                />
-              )}
-
-              <AnimatedCursor
-                events={events}
-                style={globalStyle.cursorStyle || "dot"}
-                color={globalStyle.cursorColor || "#ffffff"}
-                scale={1}
-                fps={fps}
+            {videoSrc && (
+              <OffthreadVideo
+                src={videoSrc}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
               />
-            </ZoomCamera>
-          </ScreenFrame>
-        </TransitionEffect>
+            )}
+
+            {showSpotlight && (
+              <CursorSpotlight
+                events={events}
+                fps={fps}
+                radius={spotlightRadius}
+                dimOpacity={spotlightDim}
+                width={innerW}
+                height={innerH}
+              />
+            )}
+
+            <AnimatedCursor
+              events={events}
+              style={cursorStyle}
+              color={cursorColor}
+              size={cursorSize}
+              scale={1}
+              fps={fps}
+              showRipple={showRipple}
+              showTrail={showTrail}
+              rippleColor={cursorConfig.rippleColor || cursorColor}
+            />
+          </KeyframedCamera>
+        </ScreenFrame>
 
         <CaptionOverlay
-          scenes={scenes}
-          font={globalStyle.font || "Geist"}
+          scenes={normalized}
+          font={globalStyle.typography?.font || globalStyle.font || "Geist"}
           fps={fps}
           width={width}
         />

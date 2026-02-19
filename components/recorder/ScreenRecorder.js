@@ -234,7 +234,7 @@ export default function ScreenRecorder({ projectId }) {
       });
 
       toast.success("Recording saved!");
-      router.push(`/project/${projectId}/explain`);
+      router.push(`/project/${projectId}/edit`);
     } catch (err) {
       console.error("Failed to save events:", err);
       toast.error("Failed to save recording data");

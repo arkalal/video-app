@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import Sidebar from "../../../../components/layout/Sidebar";
 import styles from "./layout.module.scss";
 
 export default function ProjectLayout({ children }) {
   const params = useParams();
+  const pathname = usePathname();
   const [project, setProject] = useState(null);
+
+  const isEditorPage = pathname?.endsWith("/edit");
 
   useEffect(() => {
     async function loadProject() {
@@ -25,6 +28,10 @@ export default function ProjectLayout({ children }) {
       loadProject();
     }
   }, [params.id]);
+
+  if (isEditorPage) {
+    return <>{children}</>;
+  }
 
   return (
     <div className={styles.layout}>

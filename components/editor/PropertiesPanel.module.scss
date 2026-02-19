@@ -1,0 +1,62 @@
+@use "../../styles/variables" as *;
+
+.panel {
+  width: 280px;
+  flex-shrink: 0;
+  background: $bg-tertiary;
+  border-left: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 $space-4;
+  border-bottom: 1px solid $border-subtle;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.layerName {
+  font-size: $font-size-xs;
+  color: $text-muted;
+  text-transform: capitalize;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-4;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-default;
+    border-radius: $radius-full;
+  }
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+
+  p {
+    font-size: $font-size-sm;
+    color: $text-muted;
+    text-align: center;
+  }
+}

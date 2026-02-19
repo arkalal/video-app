@@ -5,12 +5,14 @@ import { Player } from "@remotion/player";
 import CleanSaaS from "../../remotion/compositions/CleanSaaS";
 import PremiumBlur from "../../remotion/compositions/PremiumBlur";
 import MinimalLaunch from "../../remotion/compositions/MinimalLaunch";
+import ProductLaunch from "../../remotion/compositions/ProductLaunch";
 import styles from "./RemotionPreview.module.scss";
 
 const COMPOSITIONS = {
   "clean-saas": CleanSaaS,
   "premium-blur": PremiumBlur,
   "minimal-launch": MinimalLaunch,
+  "product-launch": ProductLaunch,
 };
 
 export default function RemotionPreview({
@@ -35,7 +37,7 @@ export default function RemotionPreview({
       videoSrc,
       fps,
     }),
-    [blueprint, events, videoSrc, fps]
+    [blueprint, events, videoSrc, fps],
   );
 
   return (

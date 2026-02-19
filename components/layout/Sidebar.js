@@ -15,7 +15,6 @@ import styles from "./Sidebar.module.scss";
 
 const PROJECT_NAV_ITEMS = [
   { label: "Record", icon: <RiVideoLine />, path: "record" },
-  { label: "Explain", icon: <RiMicLine />, path: "explain" },
   { label: "Edit", icon: <RiEditLine />, path: "edit" },
   { label: "Export", icon: <RiDownloadLine />, path: "export" },
 ];

@@ -1,77 +1,14 @@
 @use "../../../../../styles/variables" as *;
 
-.topActions {
-  display: flex;
-  align-items: center;
-  gap: $space-3;
-}
-
-.content {
-  flex: 1;
-  padding: $space-8;
-  overflow-y: auto;
-}
-
-// Empty state
-.empty {
+.loadingWrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  height: 100vh;
+  width: 100%;
   gap: $space-4;
-  padding: $space-24 0;
-  text-align: center;
-
-  h3 {
-    font-size: $font-size-xl;
-    font-weight: $font-weight-semibold;
-    color: $text-primary;
-  }
-
-  p {
-    font-size: $font-size-sm;
-    color: $text-tertiary;
-    max-width: 400px;
-    line-height: $line-height-relaxed;
-    margin-bottom: $space-2;
-  }
-}
-
-.emptyIcon {
-  font-size: 48px;
-  color: $text-muted;
-}
-
-// Generating state
-.generating {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $space-4;
-  padding: $space-24 0;
-  text-align: center;
-
-  h3 {
-    font-size: $font-size-xl;
-    font-weight: $font-weight-semibold;
-    color: $text-primary;
-  }
-
-  p {
-    font-size: $font-size-sm;
-    color: $text-tertiary;
-  }
-}
-
-// Loading
-.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $space-4;
-  padding: $space-24 0;
+  background: $bg-primary;
 
   p {
     font-size: $font-size-sm;
@@ -91,42 +28,5 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-// Editor layout
-.editor {
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: $space-8;
-  align-items: start;
-}
-
-.previewColumn {
-  position: sticky;
-  top: $space-8;
-}
-
-.sidePanel {
-  max-height: calc(100vh - 160px);
-  overflow-y: auto;
-
-  &::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: $border-default;
-    border-radius: $radius-full;
-  }
-}
-
-@media (max-width: 1024px) {
-  .editor {
-    grid-template-columns: 1fr;
-  }
-
-  .previewColumn {
-    position: static;
   }
 }
